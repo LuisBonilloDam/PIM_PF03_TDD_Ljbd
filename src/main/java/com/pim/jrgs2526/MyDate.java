@@ -46,11 +46,6 @@ public class MyDate {
         return year;
     }
 
-
-    public void setYear(int year)
-    {
-    }
-
     //Metodo para cambiar el mes
 
     public void setMonth(Months mm)
@@ -72,7 +67,12 @@ public class MyDate {
         }
         this.day = day;
     }
-
+    // Metodo para cambiar el agno
+    public void setYear(int y) {
+        if (day > daysInMonth(month, y))
+            throw new IllegalArgumentException(ERR_INVALID_YEAR);
+        year = y;
+    }
     public enum Months {
         JANUARY(1),
         FEBRUARY(2),
@@ -99,12 +99,6 @@ public class MyDate {
             this.monthNumber = monthNumber;
         }
 
-        public static Months toMonth( int monthNumber ) {
-            for (Months m : values())
-                if (m.monthNumber == monthNumber)
-                    return m;
-            return null;
-        }
 
 
 
