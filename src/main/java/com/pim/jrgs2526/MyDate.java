@@ -8,9 +8,9 @@ public class MyDate {
     public static final String ERR_INVALID_DATE = "Invalid date";
 
     //Variables
-    private final int day;
-    private final Months month;
-    private final int year;
+    private  int day;
+    private  Months month;
+    private  int year;
 
     //Creamos los constructores
     public MyDate()
@@ -23,7 +23,7 @@ public class MyDate {
         {
             throw new IllegalArgumentException(ERR_INVALID_MONTH);
         }
-        if(day < 1 || day > 31)
+        if(day < 1 || day > daysInMonth(month, year))
         {
             throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
@@ -92,6 +92,25 @@ public class MyDate {
                 if (m.monthNumber == monthNumber)
                     return m;
             return null;
+        }
+
+
+
+
+        }
+    //Metodo para saber si es bisiesto
+    private static boolean isLeapYear(int y) {
+        return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    }
+
+    private static int daysInMonth(Months m, int y) {
+        switch (m) {
+            case FEBRUARY:
+                return isLeapYear(y) ? 29 : 28;
+            case APRIL: case JUNE: case SEPTEMBER: case NOVEMBER:
+                return 30;
+            default:
+                return 31;
         }
     }
 }
