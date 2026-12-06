@@ -7,6 +7,60 @@ public class MyDate {
     public static final String ERR_INVALID_DAY = "Day value not valid";
     public static final String ERR_INVALID_DATE = "Invalid date";
 
+    //Variables
+    private final int day;
+    private final Months month;
+    private final int year;
+
+    //Creamos los constructores
+    public MyDate()
+    {
+            this(1, Months.JANUARY, 1990);
+    }
+
+    public MyDate(int day, Months month, int year) {
+        if (month == null)
+        {
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+        if(day < 1 || day > 31)
+        {
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
+        }
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    //Getter Y setters Faltantes
+    public int  getDay()
+    {
+        return day;
+    }
+    public Months getMonth()
+    {
+        return month;
+    }
+    public int getYear()
+    {
+        return year;
+    }
+
+    public void setDay(int day)
+    {
+
+    }
+    public void setMonth(Months month)
+    {
+
+    }
+    public void setYear(int year)
+    {
+    }
+
+
+
+
     public enum Months {
         JANUARY(1),
         FEBRUARY(2),
@@ -21,7 +75,13 @@ public class MyDate {
         NOVEMBER(11),
         DECEMBER(12);
 
+
+
+
+
         public final int monthNumber;
+
+
 
         private Months(int monthNumber) {
             this.monthNumber = monthNumber;
