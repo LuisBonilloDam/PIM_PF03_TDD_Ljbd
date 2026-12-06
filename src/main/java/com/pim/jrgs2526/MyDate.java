@@ -46,20 +46,32 @@ public class MyDate {
         return year;
     }
 
-    public void setDay(int day)
-    {
 
-    }
-    public void setMonth(Months month)
-    {
-
-    }
     public void setYear(int year)
     {
     }
 
+    //Metodo para cambiar el mes
 
+    public void setMonth(Months mm)
+    {
+        if(mm == null || day > daysInMonth(mm, year))
+        {
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+        this.month = mm;
+    }
 
+    //Metodo para Cambiar el dia
+
+    public void setDay(int day)
+    {
+        if(day < 1 || day > daysInMonth(month, year))
+        {
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
+        this.day = day;
+    }
 
     public enum Months {
         JANUARY(1),
@@ -103,6 +115,7 @@ public class MyDate {
         return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
     }
 
+    //Metodo para saber los dias de el mes
     private static int daysInMonth(Months m, int y) {
         switch (m) {
             case FEBRUARY:
@@ -112,5 +125,8 @@ public class MyDate {
             default:
                 return 31;
         }
+
+
     }
 }
+
